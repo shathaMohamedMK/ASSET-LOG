@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASSET//LOG — IT Device & Maintenance Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN GATE ===================== -->
+<div id="login-gate">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark" style="width:34px;height:34px;">A//L</div>
+      <div>
+        <div class="login-title">ASSET//LOG</div>
+        <div class="login-sub" style="margin:0;">IT staff sign-in</div>
+      </div>
+    </div>
+    <p class="login-sub">This registry is for IT use only. Employees reporting an issue should use the link IT gave them for the self-service portal instead.</p>
+    <form id="login-form" autocomplete="off">
+      <div class="login-field">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" autocomplete="username" placeholder="Username">
+      </div>
+      <div class="login-field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" autocomplete="current-password" placeholder="Password">
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <button type="submit" class="btn primary login-submit">Sign in</button>
+    </form>
+    <div class="login-demo-hint">Demo credentials: <span class="mono">admin</span> / <span class="mono">itadmin123</span> — change these in <span class="mono">mock-data.js</span> before real use.</div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app-root">
+
+<div id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">A//L</div>
+    <div>
+      <div class="brand-word">ASSET<span>//</span>LOG</div>
+      <div class="brand-sub">IT DEVICE REGISTRY</div>
+    </div>
+  </div>
+
+  <div id="sidenav">
+    <div class="nav-label">Workspace</div>
+    <button data-view="search" class="active">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      Lookup
+    </button>
+    <button data-view="dashboard">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button data-view="devices">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+      Devices
+    </button>
+    <button data-view="employees">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.8 4-5.6 7-5.6s6 1.8 7 5.6"/></svg>
+      Employees
+    </button>
+
+    <div class="divider"></div>
+    <div class="nav-label">Employee updates</div>
+    <button data-view="portal">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
+      Notify employee
+    </button>
+
+    <div class="divider"></div>
+    <div class="nav-label">System</div>
+    <button data-view="settings">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>
+      Data source
+    </button>
+  </div>
+
+  <div class="sidebar-foot">
+    <div class="session-row">
+      <span>Signed in as <b id="session-user" class="mono"></b></span>
+      <button id="logout-btn" type="button">Log out</button>
+    </div>
+    <div class="conn-pill"><span class="conn-dot" id="conn-dot"></span><span id="conn-text">Not connected</span></div>
+  </div>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <div>
+      <h1 id="page-title">Lookup a device</h1>
+      <div class="sub" id="page-sub">Search by serial number to see full device and service history.</div>
+    </div>
+    <button class="btn small" id="refresh-btn">
+      <span id="refresh-spinner" style="display:none;" class="spinner"></span>Refresh data
+    </button>
+  </div>
+
+  <div id="content">
+
+    <!-- SEARCH -->
+    <div class="view active" id="view-search">
+      <div class="search-row">
+        <input type="text" id="search-input" class="mono" placeholder="Enter serial number, e.g. SN-2024-0031" autocomplete="off">
+        <button class="btn primary" id="search-btn">Look up</button>
+      </div>
+      <div class="search-hint">No serial in mind? Try <span data-demo>SN-2024-0031</span>.</div>
+      <div id="search-result"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="view" id="view-dashboard">
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="cols2">
+        <div class="side-list"><h3>Recent maintenance</h3><div id="recent-maint"></div></div>
+        <div class="side-list"><h3>Frequent-service devices</h3><div id="frequent-devices"></div></div>
+      </div>
+    </div>
+
+    <!-- DEVICES -->
+    <div class="view" id="view-devices">
+      <div class="toolbar"><h2>All devices</h2><button class="btn primary small" id="add-device-btn">+ Register device</button></div>
+      <div class="panel" id="device-form-panel" style="display:none;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Serial</th><th>Type / model</th><th>Employee</th><th>Status</th><th>Last service</th></tr></thead>
+          <tbody id="devices-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EMPLOYEES -->
+    <div class="view" id="view-employees">
+      <div class="toolbar"><h2>Employees</h2><button class="btn primary small" id="add-employee-btn">+ Add employee</button></div>
+      <div class="panel" id="employee-form-panel" style="display:none;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Contact</th><th>Devices</th></tr></thead>
+          <tbody id="employees-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- NOTIFY EMPLOYEE -->
+    <div class="view" id="view-portal">
+      <div class="portal-wrap">
+        <div class="portal-hero">
+          <h2>Notify an employee</h2>
+          <p>Enter the employee's ID, pick or write a message, and it's emailed straight to them — no need to look up their address.</p>
+        </div>
+        <div class="panel">
+          <div class="form-grid">
+            <div class="field mono-input">
+              <label>Employee ID *</label>
+              <input type="text" id="nf-emp" placeholder="EMP-104">
+              <div class="field-note" id="nf-emp-preview"></div>
+            </div>
+            <div class="field mono-input">
+              <label>Related device serial (optional)</label>
+              <input type="text" id="nf-serial" placeholder="SN-2024-0031">
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Quick message</label>
+              <select id="nf-template">
+                <option value="">— Choose a template, or write your own below —</option>
+                <option value="ready">جهازك جاهز ويمكنك استلامه من قسم تقنية المعلومات.</option>
+                <option value="replace">للأسف تعذر إصلاح الجهاز، وسيتم استبداله بجهاز آخر. سنتواصل معك قريبًا بالتفاصيل.</option>
+                <option value="parts">الجهاز بانتظار توفر قطعة غيار، وسنقوم بتحديثك فور وصولها.</option>
+                <option value="progress">جاري العمل على إصلاح جهازك حاليًا.</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Message *</label>
+              <textarea id="nf-message" placeholder="اكتب الرسالة هنا"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" id="portal-submit">Send email</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="view" id="view-settings">
+      <div class="demo-box">
+        <h3>Try it with fake data</h3>
+        <p>No Google Sheet yet? Load a sample set of devices, employees, and maintenance records — stored only in this browser — so you can click through every feature first.</p>
+        <div class="demo-actions">
+          <button class="btn primary small" id="enable-demo-btn">Load demo data</button>
+          <button class="btn small" id="reset-demo-btn">Reset demo data</button>
+          <button class="btn small" id="disable-demo-btn">Turn off demo mode</button>
+        </div>
+        <div id="demo-status" style="margin-top:12px;font-size:13px;"></div>
+      </div>
+
+      <div class="setup-box">
+        <h3 style="margin-top:0;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);">Google Sheet connection</h3>
+        <p style="font-size:13.5px;color:var(--text-dim);">This app reads and writes to a Google Sheet through a small Apps Script web app acting as the API — it's also what actually sends the "Notify employee" emails. Import <span class="mono">AssetLog-Data.xlsx</span> into a new Google Sheet, then paste the <span class="mono">Code.gs</span> script into that sheet's Extensions&nbsp;&gt;&nbsp;Apps&nbsp;Script, deploy it as a web app, and paste the deployment URL below. Connecting a real sheet turns demo mode off automatically.</p>
+        <div class="url-row">
+          <input type="text" id="script-url-input" placeholder="https://script.google.com/macros/s/XXXXX/exec">
+          <button class="btn primary small" id="save-url-btn">Connect</button>
+        </div>
+        <div id="settings-status" style="margin-top:12px;font-size:13px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /#app-root -->
+
+<div class="modal-bg" id="maint-modal-bg">
+  <div class="modal">
+    <h3>Log maintenance</h3>
+    <div class="form-grid" id="maint-form-fields"></div>
+    <div class="modal-close-row">
+      <button class="btn" id="maint-cancel">Cancel</button>
+      <button class="btn primary" id="maint-save">Save record</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="reassign-modal-bg">
+  <div class="modal">
+    <h3>Reassign device</h3>
+    <div class="form-grid" id="reassign-form-fields"></div>
+    <div class="modal-close-row">
+      <button class="btn" id="reassign-cancel">Cancel</button>
+      <button class="btn primary" id="reassign-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="mock-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
