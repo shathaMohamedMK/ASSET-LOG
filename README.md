@@ -10,7 +10,7 @@ When an employee reports a problem with a laptop, a technician can look up its s
 
 The browser demo illustrates this workflow with sample records.
 
-[Try the demo](#quick-start) · [Explore the features](#features)
+[Try the demo](https://shathamohamedmk.github.io/ASSET-LOG/) · [Explore the features](#features)
 
 ## Quick Start
 
