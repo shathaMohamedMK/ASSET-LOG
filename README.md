@@ -10,6 +10,34 @@ When an employee reports a problem with a laptop, a technician can look up its s
 
 The browser demo illustrates this workflow with sample records.
 
+
+## Screenshots
+
+### 1. Dashboard
+
+![AssetLog Dashboard](assetLog%20screenshots/dashboard.png)
+
+The Dashboard provides an overview of the IT asset inventory, including device statistics, recent maintenance activities, and devices requiring repeated service.
+
+### 2. Device Management
+
+![AssetLog Device](assetLog%20screenshots/device.png)
+
+The Device Management page allows users to register new IT devices, view existing equipment details, update device information, and manage device records.
+
+### 3. Employee Management
+
+![AssetLog Employees](assetLog%20screenshots/employees.png)
+
+The Employee Management page allows users to register employees, view employee information, and manage the devices assigned to each employee.
+
+### 4. Device Lookup
+
+![AssetLog Lookup](assetLog%20screenshots/lookup.png)
+
+The Lookup feature allows technicians to search for a device using its serial number and review its details, current assignment, status, and maintenance history.
+
+
 [Try the demo](https://shathamohamedmk.github.io/ASSET-LOG/) · [Explore the features](#features)
 
 ## Quick Start
